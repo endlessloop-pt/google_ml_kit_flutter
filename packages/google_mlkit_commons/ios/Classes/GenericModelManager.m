@@ -1,5 +1,7 @@
 #import "GenericModelManager.h"
 
+#if !TARGET_OS_SIMULATOR
+
 @implementation GenericModelManager {
     FlutterResult downloadInkResult;
 }
@@ -48,3 +50,5 @@
 }
 
 @end
+
+#endif // !TARGET_OS_SIMULATOR

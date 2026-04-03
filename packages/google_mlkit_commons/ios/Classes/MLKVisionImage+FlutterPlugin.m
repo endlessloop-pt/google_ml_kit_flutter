@@ -1,4 +1,7 @@
 #import "GoogleMlKitCommonsPlugin.h"
+
+#if !TARGET_OS_SIMULATOR
+
 #import <MLKitVision/MLKitVision.h>
 
 @implementation MLKVisionImage(FlutterPlugin)
@@ -132,3 +135,5 @@
 }
 
 @end
+
+#endif // !TARGET_OS_SIMULATOR

@@ -1,13 +1,18 @@
 #import "GoogleMlKitFaceDetectionPlugin.h"
+
+#if !TARGET_OS_SIMULATOR
 #import <MLKitFaceDetection/MLKitFaceDetection.h>
 #import <google_mlkit_commons/GoogleMlKitCommonsPlugin.h>
+#endif
 
 #define channelName @"google_mlkit_face_detector"
 #define startFaceDetector @"vision#startFaceDetector"
 #define closeFaceDetector @"vision#closeFaceDetector"
 
 @implementation GoogleMlKitFaceDetectionPlugin {
+#if !TARGET_OS_SIMULATOR
     NSMutableDictionary *instances;
+#endif
 }
 
 + (void)registerWithRegistrar:(NSObject<FlutterPluginRegistrar>*)registrar {
@@ -20,23 +25,32 @@
 
 - (id)init {
     self = [super init];
+#if !TARGET_OS_SIMULATOR
     if (self)
         instances = [NSMutableDictionary dictionary];
+#endif
     return  self;
 }
 
 - (void)handleMethodCall:(FlutterMethodCall *)call result:(FlutterResult)result {
     if ([call.method isEqualToString:startFaceDetector]) {
+#if TARGET_OS_SIMULATOR
+        result(@[]);
+#else
         [self handleDetection:call result:result];
+#endif
     } else if ([call.method isEqualToString:closeFaceDetector]) {
+#if !TARGET_OS_SIMULATOR
         NSString *uid = call.arguments[@"id"];
         [instances removeObjectForKey:uid];
+#endif
         result(NULL);
     } else {
         result(FlutterMethodNotImplemented);
     }
 }
 
+#if !TARGET_OS_SIMULATOR
 - (MLKFaceDetector*)initialize:(FlutterMethodCall *)call {
     NSDictionary *dictionary = call.arguments[@"options"];
     
@@ -189,8 +203,9 @@
         }
         return [result copy];
     }
-    
+
     return [NSNull null];
 }
+#endif
 
 @end
